@@ -19,6 +19,7 @@ interface IShot {
   id: number | null;
   url: string;
   src: SafeUrl;
+  daysLeft?: number | null;
 }
 
 /** Thumbnails of a card's photos: the ones kept, and the ones just taken. */
@@ -26,24 +27,60 @@ interface IShot {
   selector: 'app-card-photos',
   imports: [TranslatePipe],
   template: `
+    @if (titled() && shots().length) {
+      <h3>{{ 'HOUSEHOLD.PHOTO_ORIGINAL' | translate }}</h3>
+    }
     @for (shot of shots(); track shot.url) {
-      <button
-        type="button"
-        [attr.aria-label]="'HOUSEHOLD.PHOTO_ENLARGE' | translate"
-        (click)="open(shot)">
-        <img
-          [src]="shot.src"
-          alt="" />
-      </button>
+      <figure>
+        <button
+          type="button"
+          [attr.aria-label]="'HOUSEHOLD.PHOTO_ENLARGE' | translate"
+          (click)="open(shot)">
+          <img
+            [src]="shot.src"
+            alt="" />
+        </button>
+        @if (shot.daysLeft) {
+          <figcaption>
+            {{
+              'HOUSEHOLD.PHOTO_DAYS_LEFT' | translate: { days: shot.daysLeft }
+            }}
+          </figcaption>
+        }
+      </figure>
     }
   `,
+  host: { '[class.titled]': 'titled()' },
   styles: `
+    h3 {
+      width: 100%;
+      margin: 0;
+      text-align: center;
+      font-size: 16px;
+    }
+    :host.titled button {
+      width: 128px;
+      height: 128px;
+    }
     :host {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
       width: 100%;
+    }
+    figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+    }
+    figcaption {
+      max-width: 240px;
+      text-align: center;
+      font-size: 11px;
+      color: #999;
     }
     button {
       width: 72px;
@@ -71,6 +108,8 @@ export class CardPhotosComponent {
   /** Null for a card not saved yet. */
   readonly cardId = input<number | null>(null);
   readonly caption = input('');
+  /** With a heading and larger thumbnails, on the card screen. */
+  readonly titled = input(false);
 
   protected readonly shots = signal<IShot[]>([]);
   private unsaved: Blob[] = [];
@@ -108,6 +147,7 @@ export class CardPhotosComponent {
       src: shot.src,
       caption: this.caption(),
       canDelete: shot.id !== null,
+      daysLeft: shot.daysLeft,
     })
       .afterClosed()
       .subscribe((result) => {
@@ -132,12 +172,15 @@ export class CardPhotosComponent {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (list) =>
-          list.forEach(({ id }) =>
+          list.forEach(({ id, days_left }) =>
             this.photos
               .blob(id)
               .pipe(takeUntilDestroyed(this.destroyRef))
               .subscribe((blob) =>
-                this.shots.update((shots) => [...shots, this.shot(id, blob)]),
+                this.shots.update((shots) => [
+                  ...shots,
+                  { ...this.shot(id, blob), daysLeft: days_left },
+                ]),
               ),
           ),
         error: () => this.shots.set([]),

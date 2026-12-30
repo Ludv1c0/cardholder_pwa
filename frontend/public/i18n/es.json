@@ -363,6 +363,8 @@
     "DUPLICATES_FILL": "Copiar a la tarjeta conservada los datos y fotos que le faltan",
     "DUPLICATES_FIX": "Arreglar (eliminar {{count}})",
     "DUPLICATES_CONFIRM": "Toca otra vez: eliminar {{count}}",
-    "PHOTO_ADD": "Añadir una tarjeta con la cámara"
+    "PHOTO_ADD": "Añadir una tarjeta con la cámara",
+    "PHOTO_ORIGINAL": "Foto original",
+    "PHOTO_DAYS_LEFT": "Días hasta el borrado: {{days}}"
   }
 }

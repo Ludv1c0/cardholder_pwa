@@ -8,6 +8,8 @@ export interface ICardPhoto {
   id: number;
   created_at: string;
   expires_at: string | null;
+  /** Null when kept forever. */
+  days_left: number | null;
 }
 
 export interface IPhotoKeep {

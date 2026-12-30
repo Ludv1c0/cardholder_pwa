@@ -363,6 +363,8 @@
     "DUPLICATES_FILL": "Copier sur la carte gardée les données et photos qui lui manquent",
     "DUPLICATES_FIX": "Corriger (supprimer {{count}})",
     "DUPLICATES_CONFIRM": "Touchez encore : supprimer {{count}}",
-    "PHOTO_ADD": "Ajouter une carte avec l’appareil photo"
+    "PHOTO_ADD": "Ajouter une carte avec l’appareil photo",
+    "PHOTO_ORIGINAL": "Photo d’origine",
+    "PHOTO_DAYS_LEFT": "Jours avant suppression : {{days}}"
   }
 }

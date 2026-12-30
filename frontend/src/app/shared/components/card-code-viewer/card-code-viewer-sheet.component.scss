@@ -271,3 +271,11 @@ footer {
     max-height: 56vh;
   }
 }
+
+.scan-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+}

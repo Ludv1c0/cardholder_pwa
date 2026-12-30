@@ -14,6 +14,7 @@ export interface IPhotoViewerData {
   /** What was typed or read, to compare with the picture. */
   caption?: string;
   canDelete?: boolean;
+  daysLeft?: number | null;
 }
 
 /** A photo over the whole screen; a tap zooms in, to read the small print. */
@@ -56,6 +57,11 @@ export interface IPhotoViewerData {
           alt="" />
       </button>
     </div>
+    @if (data.daysLeft) {
+      <p class="expiry">
+        {{ 'HOUSEHOLD.PHOTO_DAYS_LEFT' | translate: { days: data.daysLeft } }}
+      </p>
+    }
     @if (data.caption) {
       <p class="caption">{{ data.caption }}</p>
     }
@@ -114,6 +120,12 @@ export interface IPhotoViewerData {
           height: auto;
         }
       }
+    }
+    .expiry {
+      margin: 6px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
     }
     .caption {
       margin: 0;

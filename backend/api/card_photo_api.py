@@ -102,6 +102,7 @@ async def list_photos(
             "id": p.id,
             "created_at": p.created_at,
             "expires_at": photo_store.expires_at(p.created_at, days),
+            "days_left": photo_store.days_left(p.created_at, days),
         }
         for p in rows.scalars()
     ]

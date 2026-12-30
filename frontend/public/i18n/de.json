@@ -363,6 +363,8 @@
     "DUPLICATES_FILL": "Fehlende Daten und Fotos auf die behaltene Karte übertragen",
     "DUPLICATES_FIX": "Bereinigen ({{count}} löschen)",
     "DUPLICATES_CONFIRM": "Erneut tippen: {{count}} löschen",
-    "PHOTO_ADD": "Karte mit der Kamera hinzufügen"
+    "PHOTO_ADD": "Karte mit der Kamera hinzufügen",
+    "PHOTO_ORIGINAL": "Originalfoto",
+    "PHOTO_DAYS_LEFT": "Tage bis zur Löschung: {{days}}"
   }
 }

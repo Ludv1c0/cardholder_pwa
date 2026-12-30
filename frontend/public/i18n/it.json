@@ -363,6 +363,8 @@
     "DUPLICATES_FILL": "Copia sulla carta tenuta i dati e le foto che le mancano",
     "DUPLICATES_FIX": "Sistema (elimina {{count}})",
     "DUPLICATES_CONFIRM": "Tocca ancora: elimina {{count}}",
-    "PHOTO_ADD": "Aggiungi una carta con la fotocamera"
+    "PHOTO_ADD": "Aggiungi una carta con la fotocamera",
+    "PHOTO_ORIGINAL": "Foto originale",
+    "PHOTO_DAYS_LEFT": "Giorni alla cancellazione: {{days}}"
   }
 }

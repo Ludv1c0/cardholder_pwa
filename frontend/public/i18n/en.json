@@ -363,6 +363,8 @@
     "DUPLICATES_FILL": "Copy to the kept card the details and photos it lacks",
     "DUPLICATES_FIX": "Fix (delete {{count}})",
     "DUPLICATES_CONFIRM": "Tap again: delete {{count}}",
-    "PHOTO_ADD": "Add a card with the camera"
+    "PHOTO_ADD": "Add a card with the camera",
+    "PHOTO_ORIGINAL": "Original photo",
+    "PHOTO_DAYS_LEFT": "Days until deletion: {{days}}"
   }
 }

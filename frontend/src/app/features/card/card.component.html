@@ -45,11 +45,6 @@
       type="file"
       accept="image/*"
       (change)="onPhotos(photoInput)" />
-    <app-card-photos
-      [cardId]="isNew() ? null : (card()?.id ?? null)"
-      [caption]="
-        (form.value.name ?? '') + ' · ' + (form.value.code ?? '')
-      " />
     @if (form.value | isValidCard) {
       @defer {
         <app-card-code-viewer
@@ -60,6 +55,13 @@
       }
     }
   </section>
+
+  <app-card-photos
+    [titled]="true"
+    [cardId]="isNew() ? null : (card()?.id ?? null)"
+    [caption]="
+        (form.value.name ?? '') + ' · ' + (form.value.code ?? '')
+      " />
 
   @if (card() | isOldCodeType) {
     <span [style.color]="'var(--mat-sys-error)'">

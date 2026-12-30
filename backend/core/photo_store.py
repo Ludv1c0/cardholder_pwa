@@ -4,6 +4,7 @@ Files live next to the logos; how long they stay is each user's choice.
 """
 
 import io
+import math
 import os
 import time
 import uuid
@@ -59,6 +60,14 @@ def remove(file_name: str) -> None:
 
 def expires_at(created: datetime, days: int) -> datetime | None:
     return None if days == FOREVER else created + timedelta(days=days)
+
+
+def days_left(created: datetime, days: int) -> int | None:
+    """Whole days before deletion, counted on the server's own clock."""
+    limit = expires_at(created, days)
+    if limit is None:
+        return None
+    return max(1, math.ceil((limit - now()) / timedelta(days=1)))
 
 
 async def keep_days(session: AsyncSession, user_id: int) -> int:

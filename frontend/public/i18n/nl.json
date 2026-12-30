@@ -363,6 +363,8 @@
     "DUPLICATES_FILL": "Ontbrekende gegevens en foto’s naar de bewaarde kaart kopiëren",
     "DUPLICATES_FIX": "Opschonen ({{count}} verwijderen)",
     "DUPLICATES_CONFIRM": "Tik nogmaals: {{count}} verwijderen",
-    "PHOTO_ADD": "Kaart toevoegen met de camera"
+    "PHOTO_ADD": "Kaart toevoegen met de camera",
+    "PHOTO_ORIGINAL": "Originele foto",
+    "PHOTO_DAYS_LEFT": "Dagen tot verwijdering: {{days}}"
   }
 }

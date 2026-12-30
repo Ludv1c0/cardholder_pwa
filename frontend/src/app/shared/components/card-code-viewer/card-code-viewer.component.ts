@@ -26,6 +26,7 @@ import { ELocalStorageKey } from 'src/app/app.consts';
 import { ZxingToBwipMap } from 'src/app/entities/cards/cards-const';
 import { ICardBase } from 'src/app/entities/cards/cards-interface';
 import { cardColor, pastel, readable } from 'src/app/household/color';
+import { SheetPhotosComponent } from 'src/app/household/sheet-photos.component';
 
 export interface ICardCodeViewerData {
   /**
@@ -164,6 +165,7 @@ export class CardCodeViewerComponent {
     TranslatePipe,
     AsyncPipe,
     CardLogoPipe,
+    SheetPhotosComponent,
   ],
   template: `
     <mat-dialog-content
@@ -196,7 +198,16 @@ export class CardCodeViewerComponent {
           </canvas>
         </div>
         <footer>
-          <small>{{ 'HOUSEHOLD.SCAN' | translate }}</small>
+          <div class="scan-line">
+            <small>{{ 'HOUSEHOLD.SCAN' | translate }}</small>
+            @if (photoCardId) {
+              @defer {
+                <app-sheet-photos
+                  [cardId]="photoCardId"
+                  [caption]="card()?.name + ' · ' + card()?.code" />
+              }
+            }
+          </div>
           <strong>{{ card()?.code }}</strong>
           @if (card()?.description; as d) {
             <pre
@@ -269,6 +280,8 @@ export class CardCodeViewerDialogComponent extends CardCodeViewerComponent {
   protected readonly zoomed = signal<string | null>(null);
   /** Long barcodes are turned to use the long side of an upright phone. */
   protected readonly wide = signal(false);
+
+  protected readonly photoCardId = (this.data.card as { id?: number }).id;
 
   /** Each card remembers on this device how its code was last shown. */
   private readonly invertKey = `${ELocalStorageKey.CODE_COLOR_INVERSION}-${

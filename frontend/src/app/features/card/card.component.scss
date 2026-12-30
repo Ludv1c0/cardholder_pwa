@@ -112,3 +112,8 @@
   justify-content: center;
   gap: 8px;
 }
+
+// The code drawn below the buttons, not squeezed beside them.
+.card-form-scan {
+  flex-wrap: wrap;
+}

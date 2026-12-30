@@ -572,6 +572,7 @@ async def test_card_photos_are_kept_as_long_as_chosen(tmp_path, monkeypatch) -> 
         await card_photo_api.add_photos(card.id, upload(), session, user)
         [photo] = await listed()
         assert photo["expires_at"] - photo["created_at"] == timedelta(days=30)
+        assert photo["days_left"] == 30
         stored = list((tmp_path / "photos").iterdir())
         assert len(stored) == 1
 
@@ -580,7 +581,7 @@ async def test_card_photos_are_kept_as_long_as_chosen(tmp_path, monkeypatch) -> 
         keep = card_photo_api.KeepBody(days=-1)
         assert (await card_photo_api.put_settings(keep, session, user))["count"] == 1
         [photo] = await listed()
-        assert photo["expires_at"] is None
+        assert photo["expires_at"] is None and photo["days_left"] is None
 
         keep = card_photo_api.KeepBody(days=30)
         assert (await card_photo_api.put_settings(keep, session, user))["count"] == 0
