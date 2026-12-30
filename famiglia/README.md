@@ -6,7 +6,8 @@ OpenStreetMap, brand logos and colours, notes, CSV/JSON export, bulk import.
 ## Credits and warranty
 
 Written by **Ludovico Papalia** on top of [Cardholder PWA](https://github.com/Quenary/cardholder_pwa) by
-Eugene Savin and contributors. MIT license. **Provided "as is"**, without warranty of any kind: the authors
+Eugene Savin and contributors. MIT license; the household additions are noncommercial, see
+[LICENSE-HOUSEHOLD.md](../LICENSE-HOUSEHOLD.md). **Provided "as is"**, without warranty of any kind: the authors
 are not liable for data loss, unreadable cards or any other damage.
 
 ## Keys and settings
@@ -75,6 +76,6 @@ This branch is the public version of a private household installation.
 - **No personal data.** No e-mail addresses, home addresses, domains, host names, account ids, cards or
   photos. The only name is the author's, in the credits.
 - **No third-party logos.** Chain logos are fetched with your own logo.dev key, from a link, or uploaded.
-- **One commit** on top of Cardholder PWA 1.20.0, with the original history untouched.
+- Changes are commits on top of Cardholder PWA 1.20.0, with the original history untouched.
 
 Run your own checks before deploying. The software is provided as is.

@@ -13,6 +13,9 @@
 >
 > **Provided "as is"**, without warranty of any kind, express or implied. Use it at your own risk: see [LICENSE](/LICENSE).
 
+> **Two licenses.** The original Cardholder PWA is MIT. The household additions in this fork
+> are **noncommercial** ([PolyForm Noncommercial 1.0.0](/LICENSE-HOUSEHOLD.md)).
+
 <p align="center">
   <img src="resources/screenshots/hero.webp" alt="Cardholder PWA: card list, QR code, sharing and dark theme" width="100%" />
 </p>
