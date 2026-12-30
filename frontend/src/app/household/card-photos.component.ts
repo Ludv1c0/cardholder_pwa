@@ -50,7 +50,10 @@ interface IShot {
       </figure>
     }
   `,
-  host: { '[class.titled]': 'titled()' },
+  host: {
+    '[class.titled]': 'titled()',
+    '[class.empty]': '!shots().length',
+  },
   styles: `
     h3 {
       width: 100%;
@@ -59,8 +62,9 @@ interface IShot {
       font-size: 16px;
     }
     :host.titled button {
-      width: 128px;
-      height: 128px;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
     }
     :host {
       display: flex;
@@ -68,6 +72,10 @@ interface IShot {
       justify-content: center;
       gap: 8px;
       width: 100%;
+    }
+    /* No photo, no trace of this block: not even the space around it. */
+    :host.empty {
+      display: none;
     }
     figure {
       display: flex;
