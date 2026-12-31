@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Tap again: delete {{count}}",
     "PHOTO_ADD": "Add a card with the camera",
     "PHOTO_ORIGINAL": "Original photo",
-    "PHOTO_DAYS_LEFT": "Days until deletion: {{days}}"
+    "PHOTO_DAYS_LEFT": "Days until deletion: {{days}}",
+    "DELETE_CARD_ASK": "Really delete this card?",
+    "DELETE_CARD_HINT": "It cannot be recovered.",
+    "DELETE_CARD_YES": "Yes, delete it",
+    "EDIT_CARD": "Edit card"
   }
 }

@@ -1,3 +1,4 @@
+import { of } from 'rxjs';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CardsComponent } from './cards.component';
 import { ITestAppState, testAppState } from 'src/testing';
@@ -130,7 +131,9 @@ describe('CardsComponent', () => {
       fixture.detectChanges();
 
       const matDialog = TestBed.inject(MatDialog);
-      const openSpy = vi.spyOn(matDialog, 'open').mockReturnValue({} as never);
+      const openSpy = vi
+        .spyOn(matDialog, 'open')
+        .mockReturnValue({ afterClosed: () => of(undefined) } as never);
       const navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate');
       const dispatchSpy = vi.spyOn(storeMock, 'dispatch');
 
@@ -144,6 +147,35 @@ describe('CardsComponent', () => {
       expect(dispatchSpy).toHaveBeenCalledWith(
         expect.objectContaining({ type: CardsActions.patchListItem.type }),
       );
+    });
+
+    it.each([
+      ['edit', 'navigate'],
+      ['delete', 'delete'],
+    ])('acts on the %s button of the sheet', (result, expected) => {
+      fixture = TestBed.createComponent(CardsComponent);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
+      vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue({
+        afterClosed: () => of(result),
+      } as never);
+      const navigateSpy = vi
+        .spyOn(TestBed.inject(Router), 'navigate')
+        .mockResolvedValue(true);
+      const dispatchSpy = vi.spyOn(storeMock, 'dispatch');
+
+      component['showCode']({ id: 7, name: 'shop' } as ICard);
+
+      if (expected === 'navigate') {
+        expect(navigateSpy).toHaveBeenCalledWith(['/cards', 7]);
+        expect(dispatchSpy).not.toHaveBeenCalledWith(
+          CardsActions.delete({ id: 7 }),
+        );
+      } else {
+        expect(dispatchSpy).toHaveBeenCalledWith(
+          CardsActions.delete({ id: 7 }),
+        );
+      }
     });
   });
 });

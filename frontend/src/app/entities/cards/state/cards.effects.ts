@@ -150,6 +150,14 @@ export class CardsEffects {
     ),
   );
 
+  /** A card deleted from the list must leave it, without a reload. */
+  listAfterDelete$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(CardsActions.deleteSuccess),
+      map(() => CardsActions.list()),
+    ),
+  );
+
   deleteSuccess$ = createEffect(
     () =>
       this.actions$.pipe(

@@ -26,6 +26,7 @@ import { ELocalStorageKey } from 'src/app/app.consts';
 import { ZxingToBwipMap } from 'src/app/entities/cards/cards-const';
 import { ICardBase } from 'src/app/entities/cards/cards-interface';
 import { cardColor, pastel, readable } from 'src/app/household/color';
+import { DeleteCardDialogComponent } from 'src/app/household/delete-card-dialog.component';
 import { SheetPhotosComponent } from 'src/app/household/sheet-photos.component';
 
 export interface ICardCodeViewerData {
@@ -44,7 +45,12 @@ export interface ICardCodeViewerData {
    * @default value of var(--mat-sys-on-surface)
    */
   color: string;
+  /** The card belongs to the user: offer to edit or delete it from here. */
+  manage?: boolean;
 }
+
+/** What the sheet closes with when one of those buttons was chosen. */
+export type TCardSheetResult = 'edit' | 'delete' | undefined;
 
 /** How far the sheet must be pulled down to close. */
 const CLOSE_AFTER_PX = 90;
@@ -247,17 +253,37 @@ export class CardCodeViewerComponent {
     <mat-dialog-actions
       class="mat-dialog-actions"
       [style.background]="background()">
-      <button
-        mat-button
-        (click)="toggleInvert()">
-        <mat-icon>touch_app</mat-icon>
-        {{ 'CARDS.VIEWER.INVERT' | translate }}
-      </button>
-      <button
-        mat-flat-button
-        (click)="close()">
-        {{ 'GENERAL.CLOSE' | translate }}
-      </button>
+      @if (manage) {
+        <button
+          type="button"
+          class="round delete"
+          [attr.aria-label]="'GENERAL.DELETE' | translate"
+          (click)="askDelete()">
+          <mat-icon>delete</mat-icon>
+        </button>
+      }
+      <span class="middle">
+        <button
+          mat-button
+          (click)="toggleInvert()">
+          <mat-icon>touch_app</mat-icon>
+          {{ 'CARDS.VIEWER.INVERT' | translate }}
+        </button>
+        <button
+          mat-flat-button
+          (click)="close()">
+          {{ 'GENERAL.CLOSE' | translate }}
+        </button>
+      </span>
+      @if (manage) {
+        <button
+          type="button"
+          class="round edit"
+          [attr.aria-label]="'HOUSEHOLD.EDIT_CARD' | translate"
+          (click)="edit()">
+          <mat-icon>edit</mat-icon>
+        </button>
+      }
     </mat-dialog-actions>
   `,
   styleUrl: './card-code-viewer-sheet.component.scss',
@@ -282,6 +308,8 @@ export class CardCodeViewerDialogComponent extends CardCodeViewerComponent {
   protected readonly wide = signal(false);
 
   protected readonly photoCardId = (this.data.card as { id?: number }).id;
+
+  protected readonly manage = this.data.manage === true;
 
   /** Each card remembers on this device how its code was last shown. */
   private readonly invertKey = `${ELocalStorageKey.CODE_COLOR_INVERSION}-${
@@ -331,8 +359,25 @@ export class CardCodeViewerDialogComponent extends CardCodeViewerComponent {
     this.zoomed.set(null);
   }
 
-  protected close(): void {
-    this.matDialogRef.close();
+  protected close(result?: TCardSheetResult): void {
+    this.matDialogRef.close(result);
+  }
+
+  protected edit(): void {
+    this.close('edit');
+  }
+
+  /** Cancelling leaves the card on screen. */
+  protected askDelete(): void {
+    this.matDialog
+      .open(DeleteCardDialogComponent, {
+        width: '320px',
+        data: { name: this.card()?.name },
+      })
+      .afterClosed()
+      .subscribe((yes) => {
+        if (yes === true) this.close('delete');
+      });
   }
 
   /** A downward drag from the top of the sheet moves it and closes it. */

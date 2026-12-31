@@ -40,3 +40,4 @@
 
 Tutte le chiavi stanno in variabili d'ambiente (vedi `.env.example`); nessuna è nel repository.
 - **Foto originale**: pulsante accanto a «Scansiona in cassa» e sotto il riquadro nella scheda (matita), con i giorni che mancano alla cancellazione.
+- **Modifica ed elimina dal codice**: due tasti tondi sotto la carta a schermo intero (solo per le proprie carte). L'eliminazione chiede conferma, con «Annulla» in evidenza.

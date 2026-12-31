@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Touchez encore : supprimer {{count}}",
     "PHOTO_ADD": "Ajouter une carte avec l’appareil photo",
     "PHOTO_ORIGINAL": "Photo d’origine",
-    "PHOTO_DAYS_LEFT": "Jours avant suppression : {{days}}"
+    "PHOTO_DAYS_LEFT": "Jours avant suppression : {{days}}",
+    "DELETE_CARD_ASK": "Voulez-vous vraiment supprimer cette carte ?",
+    "DELETE_CARD_HINT": "Elle ne pourra pas être récupérée.",
+    "DELETE_CARD_YES": "Supprimer vraiment",
+    "EDIT_CARD": "Modifier la carte"
   }
 }

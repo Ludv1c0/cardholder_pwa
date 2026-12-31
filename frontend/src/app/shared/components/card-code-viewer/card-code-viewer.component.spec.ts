@@ -1,3 +1,4 @@
+import { of } from 'rxjs';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   CardCodeViewerComponent,
@@ -120,6 +121,38 @@ describe('CardCodeViewerDialogComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
     expect(component).toBeTruthy();
+  });
+
+  describe('edit and delete', () => {
+    const buttons = () =>
+      fixture.nativeElement.querySelectorAll('.mat-dialog-actions .round');
+
+    it('are offered only for a card that can be managed', () => {
+      fixture = TestBed.createComponent(CardCodeViewerDialogComponent);
+      fixture.detectChanges();
+      expect(buttons().length).toBe(0);
+
+      matDialogDataMock.manage = true;
+      fixture = TestBed.createComponent(CardCodeViewerDialogComponent);
+      fixture.detectChanges();
+      expect(buttons().length).toBe(2);
+    });
+
+    it.each([
+      [true, 1],
+      [false, 0],
+      [undefined, 0],
+    ])('closes for deletion only when confirmed (%s)', (answer, times) => {
+      fixture = TestBed.createComponent(CardCodeViewerDialogComponent);
+      component = fixture.componentInstance;
+      vi.spyOn(component['matDialog'], 'open').mockReturnValue({
+        afterClosed: () => of(answer),
+      } as never);
+
+      component['askDelete']();
+
+      expect(matDialogRefMock.close).toHaveBeenCalledTimes(times);
+    });
   });
 
   describe('toggleInvert', () => {

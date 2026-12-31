@@ -361,6 +361,10 @@
     "DUPLICATES_CONFIRM": "もう一度タップ：{{count}} 件削除",
     "PHOTO_ADD": "カメラでカードを追加",
     "PHOTO_ORIGINAL": "元の写真",
-    "PHOTO_DAYS_LEFT": "削除までの日数: {{days}}"
+    "PHOTO_DAYS_LEFT": "削除までの日数: {{days}}",
+    "DELETE_CARD_ASK": "このカードを本当に削除しますか？",
+    "DELETE_CARD_HINT": "元に戻すことはできません。",
+    "DELETE_CARD_YES": "本当に削除する",
+    "EDIT_CARD": "カードを編集"
   }
 }

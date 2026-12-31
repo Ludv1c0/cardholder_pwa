@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Toca otra vez: eliminar {{count}}",
     "PHOTO_ADD": "Añadir una tarjeta con la cámara",
     "PHOTO_ORIGINAL": "Foto original",
-    "PHOTO_DAYS_LEFT": "Días hasta el borrado: {{days}}"
+    "PHOTO_DAYS_LEFT": "Días hasta el borrado: {{days}}",
+    "DELETE_CARD_ASK": "¿Seguro que quieres eliminar esta tarjeta?",
+    "DELETE_CARD_HINT": "No se puede recuperar.",
+    "DELETE_CARD_YES": "Eliminar de verdad",
+    "EDIT_CARD": "Editar tarjeta"
   }
 }

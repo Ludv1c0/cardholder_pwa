@@ -299,16 +299,29 @@ export class CardsComponent {
    */
   protected showCode(card: ICard): void {
     this.updateUsedDate(card);
-    this.matDialog.open(CardCodeViewerDialogComponent, {
-      width: 'calc(100% - 50px)',
-      height: 'calc(100% - 50px)',
-      // `color` is left out on purpose: the dialog component defaults it to the
-      // current theme colour, same as the preview does.
-      data: {
-        card,
-        scale: 6,
-      },
-    });
+    this.matDialog
+      .open(CardCodeViewerDialogComponent, {
+        width: 'calc(100% - 50px)',
+        height: 'calc(100% - 50px)',
+        // Not the first button, which would be the delete one.
+        autoFocus: 'dialog',
+        // `color` is left out on purpose: the dialog component defaults it to
+        // the current theme colour, same as the preview does.
+        data: {
+          card,
+          scale: 6,
+          manage: this._cards().some((own) => own.id === card.id),
+        },
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (result === 'edit') {
+          void this.router.navigate(['/cards', card.id]);
+        } else if (result === 'delete') {
+          // Already confirmed in the sheet.
+          this.store.dispatch(CardsActions.delete({ id: card.id }));
+        }
+      });
   }
 
   /**

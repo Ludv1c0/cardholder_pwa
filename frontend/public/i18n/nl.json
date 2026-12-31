@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Tik nogmaals: {{count}} verwijderen",
     "PHOTO_ADD": "Kaart toevoegen met de camera",
     "PHOTO_ORIGINAL": "Originele foto",
-    "PHOTO_DAYS_LEFT": "Dagen tot verwijdering: {{days}}"
+    "PHOTO_DAYS_LEFT": "Dagen tot verwijdering: {{days}}",
+    "DELETE_CARD_ASK": "Deze kaart echt verwijderen?",
+    "DELETE_CARD_HINT": "Dit kan niet worden teruggedraaid.",
+    "DELETE_CARD_YES": "Echt verwijderen",
+    "EDIT_CARD": "Kaart bewerken"
   }
 }

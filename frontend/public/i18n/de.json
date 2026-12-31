@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Erneut tippen: {{count}} löschen",
     "PHOTO_ADD": "Karte mit der Kamera hinzufügen",
     "PHOTO_ORIGINAL": "Originalfoto",
-    "PHOTO_DAYS_LEFT": "Tage bis zur Löschung: {{days}}"
+    "PHOTO_DAYS_LEFT": "Tage bis zur Löschung: {{days}}",
+    "DELETE_CARD_ASK": "Diese Karte wirklich löschen?",
+    "DELETE_CARD_HINT": "Sie kann nicht wiederhergestellt werden.",
+    "DELETE_CARD_YES": "Wirklich löschen",
+    "EDIT_CARD": "Karte bearbeiten"
   }
 }

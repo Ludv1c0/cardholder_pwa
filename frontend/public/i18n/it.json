@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Tocca ancora: elimina {{count}}",
     "PHOTO_ADD": "Aggiungi una carta con la fotocamera",
     "PHOTO_ORIGINAL": "Foto originale",
-    "PHOTO_DAYS_LEFT": "Giorni alla cancellazione: {{days}}"
+    "PHOTO_DAYS_LEFT": "Giorni alla cancellazione: {{days}}",
+    "DELETE_CARD_ASK": "Vuoi davvero eliminare questa carta?",
+    "DELETE_CARD_HINT": "Non si può recuperare.",
+    "DELETE_CARD_YES": "Elimina davvero",
+    "EDIT_CARD": "Modifica carta"
   }
 }

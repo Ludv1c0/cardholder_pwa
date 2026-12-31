@@ -365,6 +365,10 @@
     "DUPLICATES_CONFIRM": "Нажмите ещё раз: удалить {{count}}",
     "PHOTO_ADD": "Добавить карту с помощью камеры",
     "PHOTO_ORIGINAL": "Исходное фото",
-    "PHOTO_DAYS_LEFT": "Дней до удаления: {{days}}"
+    "PHOTO_DAYS_LEFT": "Дней до удаления: {{days}}",
+    "DELETE_CARD_ASK": "Действительно удалить эту карту?",
+    "DELETE_CARD_HINT": "Восстановить её будет нельзя.",
+    "DELETE_CARD_YES": "Да, удалить",
+    "EDIT_CARD": "Изменить карту"
   }
 }
